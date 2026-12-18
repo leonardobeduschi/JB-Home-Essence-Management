@@ -2800,4 +2800,7 @@ if __name__ == '__main__':
     os.makedirs('static/js', exist_ok=True)
     
     # Run the application
-    app.run(debug=True, host='0.0.0.0', port=5000, use_reloader=False)
+    # Render (e outros hosts) informam a porta pela variável PORT
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_ENV') != 'production'
+    app.run(debug=debug, host='0.0.0.0', port=port, use_reloader=False)
